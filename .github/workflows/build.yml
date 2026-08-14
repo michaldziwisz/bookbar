@@ -30,6 +30,14 @@ jobs:
         with:
           submodules: recursive
 
+      # Kontrole tresci, ktorych kompilator nie zlapie (regresja z issue #2:
+      # nieprzetlumaczony przycisk "Anuluj" w interfejsie angielskim).
+      - name: Check i18n completeness
+        shell: cmd
+        run: |
+          python tests\check_rc_localized.py
+          if errorlevel 1 exit /b 1
+
       - name: Fetch foobar2000 SDK
         shell: cmd
         run: |

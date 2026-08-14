@@ -38,6 +38,12 @@ Bookbar picks the window language based on the **Windows UI language**:
 
 Detection happens once, at startup (`GetUserDefaultUILanguage`).
 
+Every label, checkbox and button in both dialogs is translated, including the
+**OK** and **Cancel** buttons. Two automated checks guard this: an i18n table
+check and `tests/check_rc_localized.py`, which verifies that each control
+carrying text in the resource script also gets its caption set from the
+translation table in its own dialog. Both run in CI on every build.
+
 ---
 
 ## Features
@@ -219,6 +225,13 @@ Bookbar automatycznie dobiera język okna do **języka interfejsu systemu Window
 - Każdy inny język Windows → interfejs **angielski**.
 
 Wykrycie następuje raz, przy starcie (funkcja `GetUserDefaultUILanguage`).
+
+Przetłumaczone są wszystkie etykiety, pola wyboru i przyciski w obu oknach,
+łącznie z przyciskami **OK** i **Anuluj**. Pilnują tego dwie automatyczne
+kontrole: sprawdzenie tablic tłumaczeń oraz `tests/check_rc_localized.py`,
+który weryfikuje, że każda kontrolka z tekstem w skrypcie zasobów dostaje
+napis z tablicy tłumaczeń we własnym oknie. Obie działają w CI przy każdej
+budowie.
 
 ---
 

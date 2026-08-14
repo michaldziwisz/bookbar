@@ -274,6 +274,8 @@ static void advLoadFromParams(HWND h) {
     setTextW(h, IDC_ADV_OVL_CAP,   T(S_OVL_CAP));
     setTextW(h, IDC_ADV_HOP_CAP,   T(S_HOP_CAP));
     setTextW(h, IDC_ADV_DEFAULTS,  T(S_DEFAULTS_BTN));
+    setTextW(h, IDOK,              T(S_OK_BTN));
+    setTextW(h, IDCANCEL,          T(S_CANCEL_BTN));
     CheckDlgButton(h, IDC_ADV_QUICKSEEK, g_params.st_quickseek.load() ? BST_CHECKED : BST_UNCHECKED);
     CheckDlgButton(h, IDC_ADV_AAFILTER, g_params.st_aafilter.load() ? BST_CHECKED : BST_UNCHECKED);
     initSlider(h, IDC_ADV_AALEN,   8, 128, 2, 16, g_params.st_aa_len.load());
@@ -349,6 +351,8 @@ INT_PTR CALLBACK MainProc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
         setTextW(h, IDC_ALGO_CAPTION,  T(S_ALGO_CAP));
         setTextW(h, IDC_RESET,         T(S_RESET_BTN));
         setTextW(h, IDC_ADVANCED_BTN,  T(S_ADVANCED_BTN));
+        setTextW(h, IDOK,              T(S_OK_BTN));
+        setTextW(h, IDCANCEL,          T(S_CANCEL_BTN));
         // start od WCZYTANYCH wartosci (persystencja), nie zawsze neutral
         {
             int tPos = tempoToPos(g_params.tempo.load());
